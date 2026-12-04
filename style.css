@@ -119,6 +119,29 @@ body {
     box-shadow: inset 3px 0 0 var(--mark-green-dot);
 }
 
+/* Явна прив'язка колонок на десктопі */
+@media (min-width: 681px) {
+    .col-sku {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .col-name {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .col-qty {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .col-mark {
+        grid-column: 4;
+        grid-row: 1;
+    }
+}
+
 .col-sku {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.85rem;
