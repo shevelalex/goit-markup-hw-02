@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Товари з JSON</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #f4f4f4;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Список товарів</h2>
+    <ul id="products-list"></ul>
+
+    <h2>Таблиця товарів</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Артикул</th>
+                <th>Назва</th>
+                <th>Кількість</th>
+            </tr>
+        </thead>
+        <tbody id="products-table"></tbody>
+    </table>
+
+    <script>
+        async function loadProducts() {
+            try {
+                const response = await fetch('data.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+                const products = data.products || [];
+
+                const listEl = document.getElementById('products-list');
+                const tableEl = document.getElementById('products-table');
+
+                products.forEach((item) => {
+                    // 1. Формуємо елемент списку
+                    const li = document.createElement('li');
+                    li.textContent = `Артикул: ${item.sku} Назва: ${item.name} Кількість: ${item.qty} шт`;
+                    listEl.appendChild(li);
+
+                    // 2. Формуємо рядок таблиці
+                    const tr = document.createElement('tr');
+
+                    const tdSku = document.createElement('td');
+                    tdSku.textContent = item.sku;
+
+                    const tdName = document.createElement('td');
+                    tdName.textContent = item.name;
+
+                    const tdQty = document.createElement('td');
+                    tdQty.textContent = `${item.qty} шт`;
+
+                    tr.append(tdSku, tdName, tdQty);
+                    tableEl.appendChild(tr);
+                });
+            } catch (error) {
+                console.error('Помилка завантаження JSON:', error);
+                document.getElementById('products-list').textContent =
+                    'Не вдалося завантажити data.json. Перевірте синтаксис і запуск через сервер.';
+            }
+        }
+
+        loadProducts();
+    </script>
+</body>
+
+</html>

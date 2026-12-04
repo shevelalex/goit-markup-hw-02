@@ -1,0 +1,14 @@
+{
+    "products": [
+        {
+            "sku": "25874",
+            "name": "Godox SL60",
+            "qty": "5"
+        },
+        {
+            "sku": "27463",
+            "name": "Godox LE300",
+            "qty": "2"
+        }
+    ]
+}
