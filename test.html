@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Товари з JSON</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
@@ -17,7 +17,7 @@
                 <div>Артикул</div>
                 <div>Назва товару</div>
                 <div class="product-table__header--right">Кількість</div>
-                <div class="product-table__header--right">Мітка</div>
+                <div class="product-table__header--right">Колір</div>
             </div>
 
             <ul class="product-table__body" id="products-list"></ul>
@@ -28,10 +28,10 @@
         const STORAGE_KEY = 'product_row_marks_v1';
 
         const MARK_CONFIG = {
-            none: { label: 'Мітка', dotClass: 'color-dot--none', rowClass: '' },
-            red: { label: 'Червона', dotClass: 'color-dot--red', rowClass: 'mark-red' },
-            yellow: { label: 'Жовта', dotClass: 'color-dot--yellow', rowClass: 'mark-yellow' },
-            green: { label: 'Зелена', dotClass: 'color-dot--green', rowClass: 'mark-green' }
+            none: { dotClass: 'color-dot--none', rowClass: '' },
+            red: { dotClass: 'color-dot--red', rowClass: 'mark-red' },
+            yellow: { dotClass: 'color-dot--yellow', rowClass: 'mark-yellow' },
+            green: { dotClass: 'color-dot--green', rowClass: 'mark-green' }
         };
 
         function getSavedMarks() {
@@ -66,10 +66,7 @@
 
             btnEl.dataset.currentMark = markKey;
             btnEl.innerHTML = `
-        <span class="mark-btn__left">
-          <span class="color-dot ${cfg.dotClass}"></span>
-          <span>${cfg.label}</span>
-        </span>
+        <span class="color-dot ${cfg.dotClass}"></span>
         <span aria-hidden="true">▾</span>
       `;
         }
@@ -145,10 +142,10 @@
                     menuEl.setAttribute('role', 'menu');
 
                     const options = [
-                        { key: 'red', label: 'Червоний', dot: 'color-dot--red' },
-                        { key: 'yellow', label: 'Жовтий', dot: 'color-dot--yellow' },
-                        { key: 'green', label: 'Зелений', dot: 'color-dot--green' },
-                        { key: 'none', label: 'Зняти мітку', dot: 'color-dot--none' }
+                        { key: 'red', dot: 'color-dot--red' },
+                        { key: 'yellow', dot: 'color-dot--yellow' },
+                        { key: 'green', dot: 'color-dot--green' },
+                        { key: 'none', dot: 'color-dot--none' }
                     ];
 
                     options.forEach((opt) => {
@@ -156,10 +153,7 @@
                         optBtn.type = 'button';
                         optBtn.className = 'mark-option';
                         optBtn.setAttribute('role', 'menuitem');
-                        optBtn.innerHTML = `
-              <span class="color-dot ${opt.dot}"></span>
-              <span>${opt.label}</span>
-            `;
+                        optBtn.innerHTML = `<span class="color-dot ${opt.dot}"></span>`;
 
                         optBtn.addEventListener('click', (e) => {
                             e.stopPropagation();
