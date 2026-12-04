@@ -1,0 +1,351 @@
+:root {
+    --bg: #f6f8fb;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --row-hover: #f8fafc;
+
+    /* Кольори міток */
+    --mark-red-bg: #fef2f2;
+    --mark-red-border: #fca5a5;
+    --mark-red-dot: #dc2626;
+
+    --mark-yellow-bg: #fefce8;
+    --mark-yellow-border: #fde047;
+    --mark-yellow-dot: #ca8a04;
+
+    --mark-green-bg: #f0fdf4;
+    --mark-green-border: #86efac;
+    --mark-green-dot: #16a34a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px 16px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+}
+
+.catalog-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.catalog-title {
+    margin: 0 0 16px;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+/* Контейнер таблиці на <div> та <ul> */
+.product-table {
+    width: 100%;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: visible;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+/* Заголовок таблиці */
+.product-table__header {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) 110px 145px;
+    gap: 16px;
+    padding: 12px 20px;
+    background-color: #f1f5f9;
+    border-bottom: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+}
+
+.product-table__header--right {
+    text-align: right;
+}
+
+/* Тіло таблиці — <ul> */
+.product-table__body {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Рядок — <li> */
+.product-row {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) 110px 145px;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--card-bg);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.product-row:last-child {
+    border-bottom: none;
+    border-radius: 0 0 12px 12px;
+}
+
+.product-row:hover {
+    background-color: var(--row-hover);
+}
+
+/* Підсвітка рядка за обраною міткою */
+.product-row.mark-red {
+    background-color: var(--mark-red-bg);
+    box-shadow: inset 4px 0 0 var(--mark-red-dot);
+}
+
+.product-row.mark-yellow {
+    background-color: var(--mark-yellow-bg);
+    box-shadow: inset 4px 0 0 var(--mark-yellow-dot);
+}
+
+.product-row.mark-green {
+    background-color: var(--mark-green-bg);
+    box-shadow: inset 4px 0 0 var(--mark-green-dot);
+}
+
+.col-sku {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.col-name {
+    font-weight: 500;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.col-qty {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--text);
+}
+
+/* Кнопка та випадаюче меню мітки */
+.col-mark {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.mark-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 126px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--text);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mark-btn:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+.mark-btn__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.color-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    background: transparent;
+}
+
+.color-dot--red {
+    background: var(--mark-red-dot);
+    border-color: var(--mark-red-dot);
+}
+
+.color-dot--yellow {
+    background: var(--mark-yellow-dot);
+    border-color: var(--mark-yellow-dot);
+}
+
+.color-dot--green {
+    background: var(--mark-green-dot);
+    border-color: var(--mark-green-dot);
+}
+
+.color-dot--none {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+}
+
+.mark-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 30;
+    min-width: 165px;
+    padding: 6px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mark-menu.is-open {
+    display: flex;
+}
+
+.mark-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 7px 10px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mark-option:hover {
+    background: #f1f5f9;
+}
+
+.status-msg {
+    padding: 20px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Адаптивність для смартфонів */
+@media (max-width: 680px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    .product-table {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .product-table__header {
+        display: none;
+    }
+
+    .product-table__body {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .product-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 12px;
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .product-row:last-child {
+        border-bottom: 1px solid var(--border);
+        border-radius: 10px;
+    }
+
+    .product-row.mark-red {
+        border-color: var(--mark-red-border);
+    }
+
+    .product-row.mark-yellow {
+        border-color: var(--mark-yellow-border);
+    }
+
+    .product-row.mark-green {
+        border-color: var(--mark-green-border);
+    }
+
+    .col-sku {
+        order: 1;
+        background: #eff6ff;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-size: 0.82rem;
+    }
+
+    .col-qty {
+        order: 2;
+        text-align: right;
+        font-size: 0.88rem;
+        background: #f1f5f9;
+        padding: 3px 9px;
+        border-radius: 6px;
+    }
+
+    /* Назва переносить у новий рядок на всю ширину картки */
+    .col-name {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        font-size: 0.98rem;
+        line-height: 1.4;
+    }
+
+    /* Кнопка мітки знизу картки */
+    .col-mark {
+        order: 4;
+        flex: 0 0 100%;
+        width: 100%;
+        justify-content: flex-start;
+        padding-top: 6px;
+        border-top: 1px dashed var(--border);
+    }
+
+    .mark-btn {
+        min-width: 145px;
+    }
+
+    .mark-menu {
+        left: 0;
+        right: auto;
+    }
+}
