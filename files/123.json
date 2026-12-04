@@ -1,6 +1,61 @@
 {
     "products": [
         {
+            "sku": "25874",
+            "name": "Godox SL60",
+            "qty": "5"
+        },
+        {
+            "sku": "27463",
+            "name": "Godox LE300",
+            "qty": "2"
+        },
+        {
+            "sku": "31048",
+            "name": "Godox AD200Pro II TTL Pocket Flash",
+            "qty": "8"
+        },
+        {
+            "sku": "31902",
+            "name": "Visico VE-400 Plus Studio Strobe",
+            "qty": "3"
+        },
+        {
+            "sku": "32415",
+            "name": "E-Image GH06 Fluid Head Tripod System",
+            "qty": "4"
+        },
+        {
+            "sku": "33819",
+            "name": "Godox V1Pro-S TTL Round Head Camera Flash for Sony",
+            "qty": "12"
+        },
+        {
+            "sku": "34107",
+            "name": "Godox 60x90cm Bowens Mount Softbox with Grid",
+            "qty": "15"
+        },
+        {
+            "sku": "35290",
+            "name": "Visico LED-120D Mark II Daylight Continuous Light",
+            "qty": "6"
+        },
+        {
+            "sku": "36714",
+            "name": "Godox XProII-C Wireless Flash Trigger for Canon",
+            "qty": "9"
+        },
+        {
+            "sku": "37851",
+            "name": "E-Image Carbon Fiber Monopod with Fluid Base",
+            "qty": "7"
+        },
+        {
+            "sku": "38422",
+            "name": "Godox Parabolic Deep Softbox 90cm Bowens",
+            "qty": "5"
+        },
+        {
             "sku": "39165",
             "name": "Godox TL60 RGB Tube Light Kit (2-Light)",
             "qty": "4"
