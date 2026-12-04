@@ -56,7 +56,7 @@ body {
 
 .product-table__header {
     display: grid;
-    grid-template-columns: 110px minmax(0, 1fr) 100px 90px;
+    grid-template-columns: 110px minmax(0, 1fr) 100px 96px;
     gap: 12px;
     padding: 8px 14px;
     background-color: #f1f5f9;
@@ -81,7 +81,7 @@ body {
 
 .product-row {
     display: grid;
-    grid-template-columns: 110px minmax(0, 1fr) 100px 90px;
+    grid-template-columns: 110px minmax(0, 1fr) 100px 96px;
     align-items: center;
     gap: 12px;
     padding: 9px 14px;
@@ -148,9 +148,9 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    padding: 4px 7px;
-    font-size: 0.75rem;
+    gap: 6px;
+    padding: 5px 8px;
+    font-size: 0.78rem;
     font-family: inherit;
     color: var(--muted);
     background: #ffffff;
@@ -192,20 +192,21 @@ body {
     border-color: #cbd5e1;
 }
 
+/* Випадаюче меню збільшено на 50% */
 .mark-menu {
     position: absolute;
-    top: calc(100% + 4px);
+    top: calc(100% + 6px);
     right: 0;
     z-index: 30;
-    padding: 4px;
+    padding: 6px 8px;
     background: #ffffff;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
     display: none;
     flex-direction: row;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
 }
 
 .mark-menu.is-open {
@@ -216,10 +217,12 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 4px;
+    min-width: 33px;
+    min-height: 33px;
+    padding: 6px;
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
 }
 
@@ -228,23 +231,28 @@ body {
     border-color: #e2e8f0;
 }
 
+.mark-menu .color-dot {
+    width: 18px;
+    height: 18px;
+}
+
 .status-msg {
     padding: 12px;
     color: var(--muted);
     font-size: 0.88rem;
 }
 
-/* Мобільна версія: компактно, 1px від краю, блок кольорів під «Кількість» */
+/* Мобільна версія: 1px від краю, мінімальний вертикальний зазор між кодом і назвою */
 @media (max-width: 680px) {
     body {
         margin: 0 1px;
-        padding: 4px 0;
-        line-height: 1.25;
+        padding: 3px 0;
+        line-height: 1.2;
     }
 
     .catalog-title {
-        margin: 0 2px 4px;
-        font-size: 1.05rem;
+        margin: 0 1px 3px;
+        font-size: 1rem;
     }
 
     .product-table {
@@ -261,23 +269,24 @@ body {
     .product-table__body {
         display: flex;
         flex-direction: column;
-        gap: 3px;
+        gap: 2px;
     }
 
     .product-row {
         display: grid;
-        grid-template-columns: 1fr auto;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto auto;
         align-items: center;
-        gap: 2px 6px;
-        padding: 4px 5px;
+        gap: 0 6px;
+        padding: 3px 4px;
         border: 1px solid var(--border);
-        border-radius: 6px;
+        border-radius: 5px;
         box-shadow: none;
     }
 
     .product-row:last-child {
         border-bottom: 1px solid var(--border);
-        border-radius: 6px;
+        border-radius: 5px;
     }
 
     .product-row.mark-red {
@@ -298,56 +307,66 @@ body {
         justify-self: start;
         background: #eff6ff;
         padding: 1px 4px;
-        border-radius: 4px;
-        font-size: 0.75rem;
+        border-radius: 3px;
+        font-size: 0.74rem;
+        line-height: 1.15;
     }
 
     .col-qty {
         grid-column: 2;
         grid-row: 1;
         justify-self: end;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
+        line-height: 1.15;
         background: #f1f5f9;
         padding: 1px 5px;
-        border-radius: 4px;
-    }
-
-    .col-mark {
-        grid-column: 2;
-        grid-row: 2;
-        justify-self: end;
-        padding: 0;
-    }
-
-    .mark-btn {
-        padding: 2px 5px;
-        gap: 3px;
-        border-radius: 5px;
-        font-size: 0.7rem;
-    }
-
-    .color-dot {
-        width: 11px;
-        height: 11px;
-    }
-
-    .mark-menu {
-        top: calc(100% + 2px);
-        right: 0;
-        padding: 3px;
-        gap: 3px;
-    }
-
-    .mark-option {
-        padding: 3px;
+        border-radius: 3px;
     }
 
     .col-name {
         grid-column: 1 / -1;
-        grid-row: 3;
-        margin-top: 1px;
+        grid-row: 2;
+        margin: 1px 0 0;
         padding: 0;
-        font-size: 0.84rem;
-        line-height: 1.25;
+        font-size: 0.83rem;
+        line-height: 1.2;
+    }
+
+    .col-mark {
+        grid-column: 2;
+        grid-row: 3;
+        justify-self: end;
+        margin-top: 2px;
+        padding: 0;
+    }
+
+    .mark-btn {
+        padding: 3px 6px;
+        gap: 4px;
+        border-radius: 5px;
+        font-size: 0.75rem;
+    }
+
+    .color-dot {
+        width: 12px;
+        height: 12px;
+    }
+
+    .mark-menu {
+        top: calc(100% + 4px);
+        right: 0;
+        padding: 6px 8px;
+        gap: 6px;
+    }
+
+    .mark-option {
+        min-width: 36px;
+        min-height: 36px;
+        padding: 7px;
+    }
+
+    .mark-menu .color-dot {
+        width: 18px;
+        height: 18px;
     }
 }
