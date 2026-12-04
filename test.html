@@ -3,49 +3,211 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Товари з JSON</title>
     <style>
+        :root {
+            --bg: #f6f8fb;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --muted: #64748b;
+            --accent: #2563eb;
+            --row-hover: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 24px 16px;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.45;
+        }
+
+        .catalog-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .catalog-title {
+            margin: 0 0 16px;
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        /* Контейнер таблиці на <div> та <ul> */
+        .product-table {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Заголовок таблиці */
+        .product-table__header {
+            display: grid;
+            grid-template-columns: 130px minmax(0, 1fr) 140px;
+            gap: 16px;
+            padding: 12px 20px;
+            background-color: #f1f5f9;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+        }
+
+        /* Тіло таблиці — <ul> */
+        .product-table__body {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Рядок — <li> */
+        .product-row {
+            display: grid;
+            grid-template-columns: 130px minmax(0, 1fr) 140px;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.15s ease;
+        }
+
+        .product-row:last-child {
+            border-bottom: none;
+        }
+
+        .product-row:hover {
+            background-color: var(--row-hover);
+        }
+
+        .col-sku {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .col-name {
+            font-weight: 500;
+            color: var(--text);
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .col-qty {
+            text-align: right;
+            font-weight: 600;
+            white-space: nowrap;
+            color: var(--text);
+        }
+
+        .status-msg {
             padding: 20px;
+            color: var(--muted);
+            font-size: 0.95rem;
         }
 
-        table {
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
+        /* Адаптивність для смартфонів */
+        @media (max-width: 640px) {
+            body {
+                padding: 16px 12px;
+            }
 
-        th,
-        td {
-            border: 1px solid #ccc;
-            padding: 8px 12px;
-            text-align: left;
-        }
+            .product-table {
+                background: transparent;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+            }
 
-        th {
-            background: #f4f4f4;
+            .product-table__header {
+                display: none;
+            }
+
+            .product-table__body {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .product-row {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px 12px;
+                padding: 14px 16px;
+                background: var(--card-bg);
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+            }
+
+            .product-row:last-child {
+                border-bottom: 1px solid var(--border);
+            }
+
+            .col-sku {
+                order: 1;
+                background: #eff6ff;
+                padding: 3px 8px;
+                border-radius: 6px;
+                font-size: 0.82rem;
+            }
+
+            .col-qty {
+                order: 2;
+                text-align: right;
+                font-size: 0.88rem;
+                background: #f1f5f9;
+                padding: 3px 9px;
+                border-radius: 6px;
+            }
+
+            /* Назва переносить у новий рядок на всю ширину картки */
+            .col-name {
+                order: 3;
+                flex: 0 0 100%;
+                width: 100%;
+                margin-top: 2px;
+                font-size: 0.98rem;
+                line-height: 1.4;
+            }
         }
     </style>
 </head>
 
 <body>
-    <h2>Список товарів</h2>
-    <ul id="products-list"></ul>
+    <div class="catalog-wrapper">
+        <h1 class="catalog-title">Каталог товарів</h1>
 
-    <h2>Таблиця товарів</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Артикул</th>
-                <th>Назва</th>
-                <th>Кількість</th>
-            </tr>
-        </thead>
-        <tbody id="products-table"></tbody>
-    </table>
+        <div class="product-table" role="region" aria-label="Список товарів">
+            <div class="product-table__header">
+                <div>Артикул</div>
+                <div>Назва товару</div>
+                <div style="text-align: right;">Кількість</div>
+            </div>
+
+            <ul class="product-table__body" id="products-list"></ul>
+        </div>
+    </div>
 
     <script>
-        async function loadProducts() {
+        async function renderProducts() {
+            const listEl = document.getElementById('products-list');
+
             try {
                 const response = await fetch('data.json');
                 if (!response.ok) {
@@ -53,40 +215,44 @@
                 }
 
                 const data = await response.json();
-                const products = data.products || [];
+                const products = Array.isArray(data.products) ? data.products : [];
 
-                const listEl = document.getElementById('products-list');
-                const tableEl = document.getElementById('products-table');
+                if (products.length === 0) {
+                    listEl.innerHTML = '<li class="status-msg">Список товарів порожній.</li>';
+                    return;
+                }
+
+                const fragment = document.createDocumentFragment();
 
                 products.forEach((item) => {
-                    // 1. Формуємо елемент списку
                     const li = document.createElement('li');
-                    li.textContent = `Артикул: ${item.sku} Назва: ${item.name} Кількість: ${item.qty} шт`;
-                    listEl.appendChild(li);
+                    li.className = 'product-row';
 
-                    // 2. Формуємо рядок таблиці
-                    const tr = document.createElement('tr');
+                    const skuDiv = document.createElement('div');
+                    skuDiv.className = 'col-sku';
+                    skuDiv.textContent = item.sku;
 
-                    const tdSku = document.createElement('td');
-                    tdSku.textContent = item.sku;
+                    const nameDiv = document.createElement('div');
+                    nameDiv.className = 'col-name';
+                    nameDiv.textContent = item.name;
 
-                    const tdName = document.createElement('td');
-                    tdName.textContent = item.name;
+                    const qtyDiv = document.createElement('div');
+                    qtyDiv.className = 'col-qty';
+                    qtyDiv.textContent = `${item.qty} шт`;
 
-                    const tdQty = document.createElement('td');
-                    tdQty.textContent = `${item.qty} шт`;
-
-                    tr.append(tdSku, tdName, tdQty);
-                    tableEl.appendChild(tr);
+                    li.append(skuDiv, nameDiv, qtyDiv);
+                    fragment.appendChild(li);
                 });
-            } catch (error) {
-                console.error('Помилка завантаження JSON:', error);
-                document.getElementById('products-list').textContent =
-                    'Не вдалося завантажити data.json. Перевірте синтаксис і запуск через сервер.';
+
+                listEl.replaceChildren(fragment);
+            } catch (err) {
+                console.error('Помилка завантаження data.json:', err);
+                listEl.innerHTML =
+                    '<li class="status-msg">Не вдалося завантажити data.json. Запустіть сторінку через локальний або вебсервер.</li>';
             }
         }
 
-        loadProducts();
+        renderProducts();
     </script>
 </body>
 
