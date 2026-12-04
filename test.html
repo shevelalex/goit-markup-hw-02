@@ -117,6 +117,12 @@
                     const li = document.createElement('li');
                     li.className = 'product-row';
 
+                    const topGroup = document.createElement('div');
+                    topGroup.className = 'product-row__top';
+
+                    const bottomGroup = document.createElement('div');
+                    bottomGroup.className = 'product-row__bottom';
+
                     const skuDiv = document.createElement('div');
                     skuDiv.className = 'col-sku';
                     skuDiv.textContent = item.sku;
@@ -178,7 +184,9 @@
                     applyMarkToRow(li, markBtn, initialMark);
 
                     markDiv.append(markBtn, menuEl);
-                    li.append(skuDiv, nameDiv, qtyDiv, markDiv);
+                    topGroup.append(skuDiv, qtyDiv);
+                    bottomGroup.append(nameDiv, markDiv);
+                    li.append(topGroup, bottomGroup);
                     fragment.appendChild(li);
                 });
 
