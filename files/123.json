@@ -1,0 +1,24 @@
+{
+    "products": [
+        {
+            "sku": "39165",
+            "name": "Godox TL60 RGB Tube Light Kit (2-Light)",
+            "qty": "4"
+        },
+        {
+            "sku": "40288",
+            "name": "Visico Heavy Duty Air-Cushioned Light Stand 280cm",
+            "qty": "14"
+        },
+        {
+            "sku": "41509",
+            "name": "Godox MoveLink II M2 Wireless Microphone System",
+            "qty": "11"
+        },
+        {
+            "sku": "42930",
+            "name": "Godox Octagonal Softbox 120cm with Honeycomb Grid",
+            "qty": "3"
+        }
+    ]
+}

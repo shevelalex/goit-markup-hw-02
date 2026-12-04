@@ -10,7 +10,7 @@
 
 <body>
     <div class="catalog-wrapper">
-        <h1 class="catalog-title">Каталог товарів</h1>
+        <h1 class="catalog-title" id="catalog-title">Каталог товарів</h1>
 
         <div class="product-table" role="region" aria-label="Список товарів">
             <div class="product-table__header">
@@ -25,7 +25,7 @@
     </div>
 
     <script>
-        const STORAGE_KEY = 'product_row_marks_v1';
+        const SAFE_FILE_REGEX = /^[A-Za-z0-9_-]+$/;
 
         const MARK_CONFIG = {
             none: { dotClass: 'color-dot--none', rowClass: '' },
@@ -34,23 +34,39 @@
             green: { dotClass: 'color-dot--green', rowClass: 'mark-green' }
         };
 
-        function getSavedMarks() {
+        function getFileParam() {
+            const params = new URLSearchParams(window.location.search);
+            const rawFile = (params.get('file') || '').trim();
+            const cleanFile = rawFile.replace(/\.json$/i, '');
+
+            if (!cleanFile || !SAFE_FILE_REGEX.test(cleanFile)) {
+                return null;
+            }
+
+            return cleanFile;
+        }
+
+        function getStorageKey(fileName) {
+            return `product_row_marks_${fileName}_v1`;
+        }
+
+        function getSavedMarks(storageKey) {
             try {
-                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+                return JSON.parse(localStorage.getItem(storageKey)) || {};
             } catch {
                 return {};
             }
         }
 
-        function saveMark(sku, mark) {
-            const marks = getSavedMarks();
+        function saveMark(storageKey, sku, mark) {
+            const marks = getSavedMarks(storageKey);
             if (mark === 'none') {
                 delete marks[sku];
             } else {
                 marks[sku] = mark;
             }
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(marks));
+                localStorage.setItem(storageKey, JSON.stringify(marks));
             } catch (e) {
                 console.warn('Не вдалося зберегти мітку в localStorage:', e);
             }
@@ -95,10 +111,24 @@
 
         async function renderProducts() {
             const listEl = document.getElementById('products-list');
-            const savedMarks = getSavedMarks();
+            const titleEl = document.getElementById('catalog-title');
+            const fileName = getFileParam();
+
+            if (!fileName) {
+                listEl.innerHTML =
+                    '<li class="status-msg">Вкажіть параметр ?file= в адресі, наприклад: list.html?file=000435</li>';
+                return;
+            }
+
+            titleEl.textContent = `Каталог товарів · ${fileName}`;
+            document.title = `Товари ${fileName}`;
+
+            const storageKey = getStorageKey(fileName);
+            const savedMarks = getSavedMarks(storageKey);
+            const jsonPath = `files/${fileName}.json`;
 
             try {
-                const response = await fetch('data.json');
+                const response = await fetch(jsonPath, { cache: 'no-store' });
                 if (!response.ok) {
                     throw new Error(`HTTP ${response.status}`);
                 }
@@ -164,7 +194,7 @@
                         optBtn.addEventListener('click', (e) => {
                             e.stopPropagation();
                             applyMarkToRow(li, markBtn, opt.key);
-                            saveMark(item.sku, opt.key);
+                            saveMark(storageKey, item.sku, opt.key);
                             menuEl.classList.remove('is-open');
                             markBtn.setAttribute('aria-expanded', 'false');
                         });
@@ -192,9 +222,9 @@
 
                 listEl.replaceChildren(fragment);
             } catch (err) {
-                console.error('Помилка завантаження data.json:', err);
+                console.error(`Помилка завантаження ${jsonPath}:`, err);
                 listEl.innerHTML =
-                    '<li class="status-msg">Не вдалося завантажити data.json. Запустіть сторінку через локальний або вебсервер.</li>';
+                    `<li class="status-msg">Не вдалося завантажити ${jsonPath}. Перевірте, чи існує файл.</li>`;
             }
         }
 
